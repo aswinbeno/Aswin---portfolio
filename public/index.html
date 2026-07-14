@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aswin A | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/design.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a class="logo">Aswin A</a>
+          <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="section-title">Full-stack portfolio</span>
+            <h1>Hi, I'm Aswin — a modern Java FULL STACK developer with polished UI skills.</h1>
+            <p>Building beautiful web experiences with Java, React, Node, and responsive design. Explore my best projects, learn how I work, and connect with me.</p>
+            <a class="cta" href="contact.html">Hire me</a>
+          </div>
+          <div class="card">
+            <h2>Quick snapshot</h2>
+            <ul class="feature-list">
+              <li>Java, JavaScript, React, Spring Boot, Tailwind CSS</li>
+              <li>MongoDB, MySQL, REST APIs, responsive UIs</li>
+              <li>GitHub, Postman, Vercel, Render</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">What I build</div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Full-stack apps</h3>
+            <p>Thoughtful web applications built for reliability, scalability, and clean user experience.</p>
+          </div>
+          <div class="card">
+            <h3>Interactive dashboards</h3>
+            <p>Dashboard interfaces that present data clearly and support fast actions.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">Featured projects</div>
+        <div class="project-grid" id="featured-projects"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>Designed by Aswin A &bull; Built with clean HTML, CSS, JS, and Express</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+      async function renderFeatured() {
+        const projects = await fetch('/api/projects');
+        const container = document.getElementById('featured-projects');
+        container.innerHTML = projects.slice(0, 2).map(project => `
+          <article class="project-card card">
+            <img src="${project.image}" alt="${project.title}" />
+            <div>
+              <span class="badge">${project.stack}</span>
+              <h3>${project.title}</h3>
+              <p>${project.summary}</p>
+            </div>
+            <div class="project-actions">
+              <a href="project.html?id=${project.id}">View details</a>
+            </div>
+          </article>
+        `).join('');
+      }
+      renderFeatured();
+    </script>
+  </body>
+</html>

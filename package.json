@@ -1,0 +1,12 @@
+{
+  "name": "aswin-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Aswin A",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
